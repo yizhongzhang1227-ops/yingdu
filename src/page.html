@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>映渡 · 跨点位影像检索 ｜ SAIG #07</title>
+<style>/*STYLE*/</style>
+<body>
+<header><nav>
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6256"/><path fill="none" stroke="white" stroke-width="2.7" stroke-linejoin="round" d="M9 25V11h15M31 15v14H16M12 26l7-8 4 3 5-7"/><circle fill="#f2c568" cx="28" cy="14" r="3.3"/></svg>映渡</div>
+<div class="subbrand">跨点位影像检索 · #07 公开交互版</div><div class="grow"></div>
+<span class="status"><i></i>本机离线</span>
+<button id="method" class="subtle" data-icon="book">方法与引用</button>
+<button id="library" data-icon="grid">管理图库</button>
+<button id="export" data-icon="out" class="primary">导出复核</button>
+</nav></header>
+<main>
+<section class="intro">
+<div><div class="row"><h1 id="title">江岸街区</h1><span id="chip" class="chip">程序模拟图片</span></div>
+<p id="summary" role="status">正在本机准备参考图片…</p></div>
+<div class="row samples"><span>切换样例</span><select id="set" aria-label="切换样例"><option value="belt">近色 · 黄带行李箱</option><option value="sun">晴天 · 黄黑双肩包</option><option value="rain">雨天 · 红黑工具箱</option><option value="navy">易混 · 深蓝双肩包</option><option hidden value="custom">自定义检索</option></select></div>
+</section>
+<section class="sourcebar"><span id="sourceLine"></span><div class="row"><span id="stats"></span><button id="engine" class="link">引擎状态</button><button id="reloadLog" class="link">恢复复核</button></div></section>
+<section class="board">
+<article id="query">
+<div class="bar"><h2>参考目标</h2><button id="pick" class="link" data-icon="upload">换图</button></div>
+<div class="refwrap"><div id="reference" class="photo"></div><button id="crop" class="overlay" data-icon="crop">重框</button></div>
+<div class="row obj"><strong id="object">黄黑双肩包</strong><small>仅外观</small></div>
+<div class="threshold"><label for="limit">相似分阈值</label><output id="readout">68</output></div>
+<input type="range" min="1" max="100" id="limit" value="68" aria-label="相似分阈值">
+<div class="row hints"><span>多看一些</span><button class="link" id="resetLimit">建议 68</button><span>严格筛选</span></div>
+<button class="primary wide" id="run" data-icon="search">重新检索</button>
+</article>
+<article class="mapping">
+<div class="bar"><h2>点位轨迹</h2><div id="view" class="seg"><button data-route="all" class="selected">全部候选</button><button data-route="kept">仅保留</button></div></div>
+<div id="map"></div>
+<div class="mapBottom"><div id="journey"></div><button id="play" class="subtle" data-icon="play">回放</button></div>
+</article>
+<article class="review">
+<div class="bar"><h2>人工复核</h2><span id="reviewBadge" class="chip">待复核</span></div>
+<div id="focus"></div>
+<div class="row actions"><button id="reject" data-icon="x">排除</button><button id="keep" class="primary" data-icon="check">保留</button></div>
+</article>
+</section>
+<section class="film">
+<div class="bar"><div class="row"><h2>影像时间线</h2><span id="counts"></span></div><div class="row"><div class="seg" id="filters"></div><div class="step"><button aria-label="上一张" id="prev" data-icon="prev"></button><button aria-label="下一张" id="next" data-icon="next"></button></div></div></div>
+<div id="strip"></div>
+</section>
+<footer><span>仅处理授权图片 · 不比对身份 · 相似分只供人工复核。切换样例、重新检索或刷新前请先导出。</span><span>映渡 2.1.0　/　T01 #07　公开交互版</span></footer>
+</main>
+<dialog id="dialog"></dialog>
+<div id="busy" hidden><div><i></i><strong id="busyText">正在本机检索…</strong><progress value="0" max="1"></progress><button id="cancelRun" class="subtle" hidden>取消</button></div></div>
+<div role="status" id="toast"></div>
+<script>/*APP*/</script>
+</body>
+</html>
